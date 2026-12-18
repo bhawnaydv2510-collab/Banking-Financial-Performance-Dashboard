@@ -1,50 +1,74 @@
-# 🏦 Banking & Financial Performance Dashboard (Power BI)
+# Banking & Financial Performance Analytics | Power BI
 
-An end-to-end **Power BI Financial Analytics solution** tracking retail & MSME loan disbursements, deposit mobilization, Net Interest Income (NII), Net Interest Margin (NIM), CIBIL credit quality, and Non-Performing Asset (NPA) risk across 3,000 banking accounts in India.
+## Project Overview
+A Power BI dashboard exploring customer accounts, deposits, loans, branch performance, and application outcomes using synthetic or anonymized data.
 
-![Dashboard Preview](images/dashboard_preview.png)
+## Business Problem
+Banking teams need consistent reporting to monitor portfolio activity and compare performance across branches and customer segments.
 
----
+## Objectives
+- Summarize deposits and loan balances.
+- Review application volumes and approval outcomes.
+- Compare branch-level performance.
+- Examine customer and product segments.
+- Track trends over time.
 
-## 🎯 Business Objectives
-1. **Loan & Deposit Growth:** Monitor Total Loan Disbursement (₹ Crores), Total Deposit Balances, and Loan-to-Deposit Ratio (LDR %) across regions and branches.
-2. **Profitability & Margin Analysis:** Track Interest Income, Cost of Funds, Net Interest Income (NII), and Net Interest Margin (NIM %).
-3. **Credit Risk & NPA Monitoring:** Identify Gross NPA %, 30+ DPD overdue accounts, and default sensitivity across CIBIL score brackets.
-4. **Segment & Product Mix:** Compare performance across `Home Loan`, `Personal Loan`, `Auto Loan`, `Business MSME Loan`, and `Education Loan`.
+## Suggested Data Tables
+Customers, Accounts, Transactions, LoanApplications, Loans, Branches, and Date. Define the grain and relationships for each table.
 
----
+## Tools
+Power BI Desktop, Power Query, DAX, data modeling, drill-through, bookmarks.
 
-## 📊 Key KPIs & DAX Measures Implemented
-- **Total Loan Disbursed (₹):** Total sanctioned retail and MSME credit volume.
-- **Net Interest Income (NII):** Interest earned minus cost of funds.
-- **Net Interest Margin (NIM %):** `DIVIDE([Net Interest Income (NII)], [Total Loan Disbursed], 0)`
-- **Loan-to-Deposit Ratio (LDR %):** Measures liquidity balance between lending and deposits.
-- **Gross NPA Ratio %:** Share of defaulted loan principal in the total loan book.
-- **Average CIBIL Score:** Portfolio-wide borrower creditworthiness indicator.
+## Report Pages
+1. Banking Overview
+2. Loan Portfolio
+3. Customer Segments
+4. Branch Performance
 
----
+## Suggested KPIs
+- Total Deposit Balance
+- Total Loan Balance
+- Active Accounts
+- Loan Applications
+- Loan Approval Rate
+- Average Loan Amount
+- Branch-wise Balances
 
-## 🔍 Key Insights Discovered
-- **Portfolio Composition:** **Home Loans** anchor the largest share of loan book value at lower interest spreads (~8.4%–9.6%), while **Personal** and **MSME Loans** drive higher interest yields.
-- **Credit Risk Correlation:** Borrowers with **CIBIL scores below 650** show over **2x higher NPA probability**, making credit-tier filtering essential for risk mitigation.
-- **Regional Performance:** Metro branches (**Mumbai Fort, Bengaluru MG Road, Delhi CP, Gurugram Cyber City**) lead both high-value loan disbursements and deposit mobilization.
+Define whether values are balances, disbursements, or transaction flows. Do not combine these concepts into one measure.
 
----
+## Analysis Workflow
+1. Import and clean source tables.
+2. Validate account and customer keys.
+3. Build relationships and a Date table.
+4. Create DAX measures with documented definitions.
+5. Compare branches, products, and time periods.
+6. Test report filters and reconcile totals with source data.
 
-## 🛠️ Tools & Tech Stack
-- **BI & Visualization:** Microsoft Power BI Desktop, DAX, Power Query
-- **Data Engineering & Preview:** Python (`pandas`, `numpy`, `matplotlib`)
-- **Dataset:** 3,000 structured Indian banking records (`data/banking_financial_data.csv`)
+## Key Findings
+Add verified results:
+- Branch with highest deposit balance: [result]
+- Loan product with highest application volume: [result]
+- Approval rate and period: [result]
+- Segment-level observation: [result]
 
----
+## Repository Structure
+```text
+Banking-Analytics-PowerBI/
+├── README.md
+├── data/
+├── report/
+│   └── Banking_Analytics.pbix
+└── screenshots/
+```
 
-## 📂 Repository Structure
-- `data/banking_financial_data.csv` — Retail & MSME loan/deposit dataset
-- `dax/dax_measures.dax` — Custom DAX measures for NII, NIM%, LDR%, and Gross NPA%
-- `scripts/generate_data_and_preview.py` — Reproducible data & chart generator
-- `images/dashboard_preview.png` — Visual preview of loan book & NPA breakdown
+## Responsible Data Use
+Use synthetic or anonymized records. Never upload account numbers, personal identifiers, or confidential financial information.
 
----
+## How to Use
+Open the PBIX in Power BI Desktop, update source paths if needed, and refresh the report.
 
-## 👤 Author
-Bhawana
+## Conclusion
+The dashboard demonstrates financial data modeling and descriptive portfolio reporting. It is not a credit decision or fraud determination tool.
+
+## Author
+[Your Name] | [LinkedIn] | [Portfolio]
